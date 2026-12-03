@@ -1,5 +1,13 @@
 import React from 'react';
 import SignalDiagram from './SignalDiagram';
+import {
+  CanExample,
+  EccExample,
+  FlashExample,
+  MatrixExample,
+  RecipeExample,
+  WearableExample,
+} from './ProjectExamples';
 import './App.css';
 
 const email = 'stephen.monahan4513@gmail.com';
@@ -10,6 +18,8 @@ const projects = [
   {
     name: 'SPI flash test bench',
     tools: 'STM32 / C / Python',
+    exampleLabel: 'Run a flash test',
+    Example: FlashExample,
     description:
       'I built a bench that automates erase, program, and readback on SPI NOR flash. An STM32 handles the flash operations, and a Python runner sweeps clock settings and logs timing and mismatches.',
     detail:
@@ -18,30 +28,40 @@ const projects = [
   {
     name: 'ECC-protected SRAM controller',
     tools: 'Verilog / Python',
+    exampleLabel: 'Flip memory bits',
+    Example: EccExample,
     description:
       'I implemented a 32-bit SRAM controller that corrects single-bit errors and reports double-bit errors. I wrote a separate Python reference model and used it to check the RTL across fault, reset, and address-boundary cases.',
   },
   {
     name: 'Distributed vehicle control',
     tools: 'STM32 / FreeRTOS / CAN',
+    exampleLabel: 'Drop a CAN heartbeat',
+    Example: CanExample,
     description:
       'I built a control system across four STM32 nodes that share state, position, and battery data over CAN. The nodes use heartbeats to detect failures and elect a new leader.',
   },
   {
     name: 'Wearable sensor capstone',
     tools: 'Sensor firmware / UART',
+    exampleLabel: 'Compare pulse readings',
+    Example: WearableExample,
     description:
       'On a five-person capstone team, I wrote heart-rate acquisition firmware and integrated it with a live dashboard over UART. I debugged inconsistent readings and checked the results against a Garmin wearable.',
   },
   {
     name: 'Multithreaded matrix multiplication',
     tools: 'C / Linux / pthreads',
+    exampleLabel: 'Split rows across threads',
+    Example: MatrixExample,
     description:
       'I split matrix multiplication across four POSIX threads and measured a 3.2–3.4× speedup over the serial version across three matrix sizes. The implementation passed all 22 tests.',
   },
   {
     name: 'Foodies',
     tools: 'Next.js / Firebase / Stripe',
+    exampleLabel: 'Try a sample checkout',
+    Example: RecipeExample,
     description:
       'I built a storefront for a culinary creator to sell digital recipes. Stripe Checkout handles payment, and a webhook unlocks the purchased recipe.',
   },
@@ -55,7 +75,7 @@ function Projects() {
         <a className="text-link" href={github}>Find me on GitHub</a>
       </div>
       <div className="project-list">
-        {projects.map(({ name, tools, description, detail }) => (
+        {projects.map(({ name, tools, description, detail, exampleLabel, Example }) => (
           <article className="project" key={name}>
             <div className="project-heading">
               <h3>{name}</h3>
@@ -64,6 +84,12 @@ function Projects() {
             <div className="project-copy">
               <p>{description}</p>
               {detail && <p>{detail}</p>}
+              <details className="project-example">
+                <summary>{exampleLabel}</summary>
+                <div className="example-panel">
+                  <Example />
+                </div>
+              </details>
             </div>
           </article>
         ))}
